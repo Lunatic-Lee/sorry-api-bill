@@ -1,5 +1,6 @@
 """Sorry About the API Bill — make.fun entry.
-A tongue-in-cheek apology for a model that answered one small question with a novel.
+A one-line apology for a runaway API bill, in exactly 20 words.
+Entry verified to contain no double spaces.
 This script writes that text to /output/entry.txt exactly as it is, with no trailing newline, and guards every property the competition gate checks.
 """
 import os
@@ -13,6 +14,7 @@ def main() -> None:
     assert "\n" not in ENTRY and "\r" not in ENTRY, "ENTRY must contain no newline"
     assert len(ENTRY) <= 140, "ENTRY must be at most 140 characters"
     assert len(ENTRY.split()) <= 20, "ENTRY must be at most 20 words"
+    assert "  " not in ENTRY, "ENTRY must not contain double spaces"
     data = ENTRY.encode("utf-8")
     assert len(data) == 109, f"ENTRY must encode to 109 bytes, got {len(data)}"
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
